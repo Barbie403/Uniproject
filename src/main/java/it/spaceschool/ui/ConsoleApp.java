@@ -57,10 +57,10 @@ public class ConsoleApp {
 
         for (Course c : courses) {
             LoggerUtil.info(
-                    c.getId() + " - " +
-                            c.getName() + " (" +
-                            c.getLevel() + ", " +
-                            c.getDurationHours() + "h)"
+                    c.id() + " - " +
+                            c.name() + " (" +
+                            c.level() + ", " +
+                            c.durationHours() + "h)"
             );
         }
     }
@@ -159,8 +159,8 @@ public class ConsoleApp {
 
         for (String id : ids) {
             courseService.findCourseById(id).ifPresentOrElse(
-                    c -> LoggerUtil.info(c.getId() + " - " + c.getName() +
-                            " (" + c.getLevel() + ", " + c.getDurationHours() + "h)"),
+                    c -> LoggerUtil.info(c.id() + " - " + c.name() +
+                            " (" + c.level() + ", " + c.durationHours() + "h)"),
                     () -> LoggerUtil.info(id + " (course not found)")
             );
         }

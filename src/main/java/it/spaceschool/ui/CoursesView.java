@@ -76,10 +76,10 @@ public class CoursesView {
             row.getColumnConstraints().addAll(copy(c0), copy(c1), copy(c2), copy(c3));
 
             // Adjust getters if your Course model differs
-            String code = c.getId();
-            String name = c.getName();
-            String level = c.getLevel();
-            int hours = c.getDurationHours();
+            String code = c.id();
+            String name = c.name();
+            String level = c.level();
+            int hours = c.durationHours();
 
             Label lblName = new Label(name.toLowerCase());
             lblName.getStyleClass().add("course-name");

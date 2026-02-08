@@ -2,14 +2,15 @@ package it.spaceschool.model;
 
 import java.util.Objects;
 
-public class Course {
+/**
+ * @param id            e.g. "ASTRO101"
+ * @param name          e.g. "Astronomy 101"
+ * @param level         e.g. "base", "adv"
+ * @param durationHours e.g. 10
+ */
+public record Course(String id, String name, String level, int durationHours) {
 
-    private final String id;        // e.g. "ASTRO101"
-    private final String name;      // e.g. "Astronomy 101"
-    private final String level;     // e.g. "base", "adv"
-    private final int durationHours; // e.g. 10
-
-    public Course(String id, String name, String level, int durationHours) {
+    public Course {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("Course id cannot be empty");
         }
@@ -23,26 +24,6 @@ public class Course {
             throw new IllegalArgumentException("Course duration must be > 0");
         }
 
-        this.id = id;
-        this.name = name;
-        this.level = level;
-        this.durationHours = durationHours;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getLevel() {
-        return level;
-    }
-
-    public int getDurationHours() {
-        return durationHours;
     }
 
     @Override

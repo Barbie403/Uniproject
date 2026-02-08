@@ -67,14 +67,14 @@ public class ProfileView {
             row.setAlignment(Pos.CENTER_LEFT);
 
             Label courseLabel = new Label(
-                    c.getName() + " (" + c.getLevel() + ", " + c.getDurationHours() + "h)"
+                    c.name() + " (" + c.level() + ", " + c.durationHours() + "h)"
             );
             courseLabel.getStyleClass().add("profile-text");
 
             Hyperlink enrollLink = new Hyperlink("Iscriviti");
             enrollLink.getStyleClass().add("link");
 
-            boolean already = logged.getEnrolledCourseIds().contains(c.getId());
+            boolean already = logged.getEnrolledCourseIds().contains(c.id());
             if (already) {
                 enrollLink.setDisable(true);
                 enrollLink.setText("Iscritto ✅");
@@ -83,7 +83,7 @@ public class ProfileView {
             enrollLink.setOnAction(e -> {
                 try {
                     // enroll
-                    studentService.enrollCourse(logged, c.getId());
+                    studentService.enrollCourse(logged, c.id());
 
                     // UI update
                     enrollLink.setDisable(true);

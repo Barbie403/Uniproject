@@ -2,9 +2,6 @@ package it.spaceschool.dao;
 
 import it.spaceschool.model.Course;
 
-import java.nio.file.*;
-import java.util.*;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -28,7 +25,7 @@ public class CourseDAOMemory implements CourseDAO {
     @Override
     public Optional<Course> findById(String id) {
         return courses.stream()
-                .filter(c -> c.getId().equalsIgnoreCase(id))
+                .filter(c -> c.id().equalsIgnoreCase(id))
                 .findFirst();
     }
 }
